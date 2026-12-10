@@ -45,7 +45,7 @@ theorem func_unique {f A B a b₁ b₂ : Set} (hf : func f A B)
 
 def app (f a : Set) : Set :=
   open Classical in
-  if h : ∃ b, opair a b ∈ f then Classical.choose h else ∅
+if h : ∃ b, opair a b ∈ f then Classical.choose h else ∅
 
 theorem app_spec {f a : Set} (h : ∃ b, opair a b ∈ f) : opair a (app f a) ∈ f := by
   open Classical in

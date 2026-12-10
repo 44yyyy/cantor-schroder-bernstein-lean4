@@ -35,24 +35,21 @@ theorem mem_cantorDiag_iff (f A x : Set) : x ∈ cantorDiag f A ↔ x ∈ A ∧ 
 -/
 
 theorem cantors_theorem (A : Set) : ¬ ∃ f, Surjective f A (𝒫 A) := by
-  intro hex
-  rcases hex with ⟨f, hsurj⟩
-  rcases hsurj with ⟨_, honto⟩
+  intro ⟨f, _, honto⟩
   have hD : cantorDiag f A ∈ 𝒫 A := cantorDiag_mem_powerset f A
-  rcases honto (cantorDiag f A) hD with ⟨a, haA, hfa⟩
-  by_cases haD : a ∈ cantorDiag f A
-  have hnot : a ∉ app f a := by
-    rw [mem_cantorDiag_iff] at haD
-    rcases haD with ⟨_, hnot⟩
-    exact hnot
-  rw [hfa] at hnot
-  exact hnot haD
-  have hin : a ∈ cantorDiag f A := by
-    rw [mem_cantorDiag_iff]
-    apply And.intro haA
-    rw [hfa]
-    exact haD
-  exact haD hin
+  cases honto (cantorDiag f A) hD with
+  | intro a ha =>
+    cases Classical.em (a ∈ cantorDiag f A) with
+    | inl haD =>
+      have hnot : a ∉ app f a := by
+        rw [mem_cantorDiag_iff] at haD
+        exact haD.2
+      rw [ha.2] at hnot
+      exact hnot haD
+    | inr haD =>
+      apply haD
+      rw [mem_cantorDiag_iff, ha.2]
+      exact ⟨ha.1, haD⟩
 
 end
 
