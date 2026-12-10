@@ -29,6 +29,6 @@ def opair (a b : Set) : Set :=
   ```lean
   theorem opair_inj (a b c d : Set) : opair a b = opair c d ↔ a = c ∧ b = d
   ```
-  * Proving the second coordinate (`opair_snd_eq`) matches requires handling the case where $`a = b`$ (```{a, b} = {a}```). With this result, we can represent functions as sets of ordered pairs.
+  * Proving the second coordinate (`opair_snd_eq`) matches requires handling the case where $a = b$. Our ordered pair would collapse to ```{a, b} = {a}```. With this result, we can represent functions as sets of ordered pairs.
 
 ---
