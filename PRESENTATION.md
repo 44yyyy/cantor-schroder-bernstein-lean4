@@ -1,4 +1,4 @@
-# ZFC Set Theory in Lean 4
+# ZFC Set Theory in Lean
 ### Approach, Core Definitions, and Cantor’s Theorem
 
 ---
