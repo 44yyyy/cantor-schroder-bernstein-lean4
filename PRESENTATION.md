@@ -92,7 +92,7 @@ theorem cantors_theorem (A : Set) : ¬ ∃ f, Surjective f A (𝒫 A) := by
   | intro a ha => -- f is onto, get a witness `a` with `ha : a ∈ A ∧ app f a = D`
     cases Classical.em (a ∈ cantorDiag f A) with -- Split into two cases using law of excluded middle, either `a ∈ D` or `a ∉ D`
     | inl haD => -- Assume `a ∈ D`
-      have hnot : a ∉ app f a := by -- a ∉ D
+      have hnot : a ∉ app f a := by
         rw [mem_cantorDiag_iff] at haD
         exact haD.2
       rw [ha.2] at hnot
@@ -118,4 +118,3 @@ This is important for cardinality and transfinite sets, letting us compare the s
   1. Define $`f^{-1}`$ and $`g^{-1}`$ as reversed Kuratowski ordered pairs restricted to each function's image.
   2. Classify elements of $`A`$ by tracing alternating $`(f^{-1} \circ g^{-1})`$ chains.
   3. Construct a bijection $h : A \leftrightarrow B$ by defining $h(x) = g^{-1}(x)$ on elements whose chains originate in $B \setminus f[A]$, and $h(x) = f(x)$ on all other elements.
-
