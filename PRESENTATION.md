@@ -90,9 +90,9 @@ theorem cantors_theorem (A : Set) : ¬ ∃ f, Surjective f A (𝒫 A) := by
   have hD : cantorDiag f A ∈ 𝒫 A := cantorDiag_mem_powerset f A -- Since D = {x ∈ A | x ∉ f(x)} is a subset of A, D is in the power set 𝒫(A)
   cases honto (cantorDiag f A) hD with
   | intro a ha => -- f is onto, get a witness `a` with `ha : a ∈ A ∧ app f a = D`
-    cases Classical.em (a ∈ cantorDiag f A) with -- Split into two cases, either `a ∈ D` or `a ∉ D`
+    cases Classical.em (a ∈ cantorDiag f A) with -- Split into two cases using law of excluded middle, either `a ∈ D` or `a ∉ D`
     | inl haD => -- Assume `a ∈ D`
-      have hnot : a ∉ app f a := by
+      have hnot : a ∉ app f a := by -- a ∉ D
         rw [mem_cantorDiag_iff] at haD
         exact haD.2
       rw [ha.2] at hnot
