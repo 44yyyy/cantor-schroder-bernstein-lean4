@@ -105,7 +105,7 @@ theorem cantors_theorem (A : Set) : ¬ ∃ f, Surjective f A (𝒫 A) := by
 
 * **Summary:**
   1. Use Axiom of Separation to construct the diagonal set $`D = \{ x \in A \mid x \notin f(x) \}`$.
-  2. Axiom of Power Set guarantees $`D \in \mathcal{P}(A)`$ since $`D \subseteq A`$, $`D \subseteq A`$.
+  2. Axiom of Power Set guarantees $`D \in \mathcal{P}(A)`$ since $`D \subseteq A`$.
   3. Contradiction: Assume $`f`$ is surjective. Because $`f`$ is a function, Some $`a \in A`$ satisfies $`f(a) = D`$. Asking whether $`a \in D`$ forces $`a \in D \iff a \notin f(a) \iff a \notin D`$.
 ---
 
