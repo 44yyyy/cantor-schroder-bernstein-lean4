@@ -24,7 +24,7 @@ noncomputable def sep (A : Set) (P : Set → Prop) : Set :=
 
 ## 2. Key Definition: Ordered Pairs & Products
 We construct ordered pairs using Kuratowski's definition so equality is provable from set extensionality:
-* **Kuratowski Ordered Pairs:** $`(a, b) = {{a}, {a, b}}`$
+* **Kuratowski Ordered Pairs:** $`(a, b) = \{\{a\}, \{a, b\}\}`$
 
 ```lean
 def singleton (a : Set) : Set :=
