@@ -27,7 +27,7 @@ theorem inv_spec {g B a : Set} (h : ∃ b ∈ B, app g b = a) :
   exact Classical.choose_spec h
 
 /-
-## Inductive Closure Set (Backwards Chains)
+## Inductive Closure (Backwards Chains)
 -/
 
 -- a subset `X ⊆ A` is closed if it contains every `a ∈ A` with no `g`-preimage and is closed under `g ∘ f`
