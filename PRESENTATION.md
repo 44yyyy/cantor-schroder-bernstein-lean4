@@ -24,7 +24,7 @@ noncomputable def sep (A : Set) (P : Set → Prop) : Set :=
 
 ## 2. Key Definition: Ordered Pairs & Products
 We construct ordered pairs using Kuratowski's definition so equality is provable from set extensionality:
-* **Kuratowski Ordered Pairs:** $`(a, b) = {{a}, {a, b}}`$
+* **Kuratowski Ordered Pairs:** $`(a, b) = \{\{a\}, \{a, b\}\}`$
 
 ```lean
 def singleton (a : Set) : Set :=
@@ -90,7 +90,7 @@ theorem cantors_theorem (A : Set) : ¬ ∃ f, Surjective f A (𝒫 A) := by
   have hD : cantorDiag f A ∈ 𝒫 A := cantorDiag_mem_powerset f A -- Since D = {x ∈ A | x ∉ f(x)} is a subset of A, D is in the power set 𝒫(A)
   cases honto (cantorDiag f A) hD with
   | intro a ha => -- f is onto, get a witness `a` with `ha : a ∈ A ∧ app f a = D`
-    cases Classical.em (a ∈ cantorDiag f A) with -- Split into two cases, either `a ∈ D` or `a ∉ D`
+    cases Classical.em (a ∈ cantorDiag f A) with -- Split into two cases using law of excluded middle, either `a ∈ D` or `a ∉ D`
     | inl haD => -- Assume `a ∈ D`
       have hnot : a ∉ app f a := by
         rw [mem_cantorDiag_iff] at haD
@@ -105,8 +105,8 @@ theorem cantors_theorem (A : Set) : ¬ ∃ f, Surjective f A (𝒫 A) := by
 
 * **Summary:**
   1. Use Axiom of Separation to construct the diagonal set $`D = \{ x \in A \mid x \notin f(x) \}`$.
-  2. Axiom of Power Set guarantees $`D \in \mathcal{P}(A)`$ since $`D \subseteq A`$, $`D \subseteq A`$.
-  3. Contradiction: Assume $`f`$ is surjective. Because $`f`$ is a function, Some $`a \in A`$ satisfies $`f(a) = D`$. Asking whether $`a \in D`$ forces $`a \in D \iff a \notin f(a) \iff a \notin D`$.
+  2. Axiom of Power Set guarantees $`D \in \mathcal{P}(A)`$ since $`D \subseteq A`$.
+  3. Contradiction: Assume $`f`$ is surjective. Because $`f`$ is a function, Some $`a \in A`$ satisfies $`f(a) = D`$. Asking whether $`a \in D`$ forces a contradiction $`a \in D \iff a \notin f(a) \iff a \notin D`$, and asking whether $`a \notin D`$ also yields a contradiction by definition of $`D`$.
 ---
 
 ## 5. Goal 2 (WIP): Cantor–Schröder–Bernstein
@@ -118,4 +118,3 @@ This is important for cardinality and transfinite sets, letting us compare the s
   1. Define $`f^{-1}`$ and $`g^{-1}`$ as reversed Kuratowski ordered pairs restricted to each function's image.
   2. Classify elements of $`A`$ by tracing alternating $`(f^{-1} \circ g^{-1})`$ chains.
   3. Construct a bijection $h : A \leftrightarrow B$ by defining $h(x) = g^{-1}(x)$ on elements whose chains originate in $B \setminus f[A]$, and $h(x) = f(x)$ on all other elements.
-
