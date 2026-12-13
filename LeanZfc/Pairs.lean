@@ -5,7 +5,7 @@ namespace LeanZfc
 noncomputable section
 
 /-
-# Singletons, Pairs, Cartesian Products
+# Singletons, Ordered Pairs, and Cartesian Products
 -/
 
 /-
@@ -13,8 +13,9 @@ noncomputable section
 -/
 
 def singleton (a : Set) : Set :=
-  pair a a
+  pair a a -- unordered pair {a, a}, using pairing axiom
 
+-- membership rule for singletons: `x ∈ {a}` iff `x = a`
 @[simp]
 theorem mem_singleton_iff (a x : Set) : x ∈ singleton a ↔ x = a := by
   apply Iff.intro
@@ -29,6 +30,7 @@ theorem mem_singleton_iff (a x : Set) : x ∈ singleton a ↔ x = a := by
   rw [mem_pair_iff]
   exact Or.inl hx
 
+-- if `{a} = {b}`, then `a = b` (injectivity)
 theorem singleton_inj {a b : Set} (h : singleton a = singleton b) : a = b := by
   have ha : a ∈ singleton a := by
     rw [mem_singleton_iff]
@@ -40,12 +42,14 @@ theorem singleton_inj {a b : Set} (h : singleton a = singleton b) : a = b := by
 -/
 
 def opair (a b : Set) : Set :=
-  pair (singleton a) (pair a b)
+  pair (singleton a) (pair a b) -- using pairing axiom again
 
+-- membership rule for ordered pairs: `x ∈ (a, b)` iff `x = {a}` or `x = {a, b}`.
 theorem mem_opair_iff (a b x : Set) : x ∈ opair a b ↔ x = singleton a ∨ x = pair a b := by
   change x ∈ pair (singleton a) (pair a b) ↔ _
   rw [mem_pair_iff]
 
+-- unordered pair `{a, b}` equals a singleton `{c}` iff both `a = c` and `b = c`.
 theorem pair_eq_singleton_iff {a b c : Set} : pair a b = singleton c ↔ a = c ∧ b = c := by
   apply Iff.intro
   intro h
@@ -63,6 +67,7 @@ theorem pair_eq_singleton_iff {a b c : Set} : pair a b = singleton c ↔ a = c �
     rw [hac, hbc]
     rfl
 
+-- if `(a, b) = (c, d)`, then `a = c` (first coord equality)
 theorem opair_fst_eq {a b c d : Set} (h : opair a b = opair c d) : a = c := by
   have hs : singleton a ∈ opair c d := by
     rw [← h, mem_opair_iff]
@@ -79,6 +84,7 @@ theorem opair_fst_eq {a b c d : Set} (h : opair a b = opair c d) : a = c := by
     | intro hca _ =>
       rw [hca]
 
+-- if `(a, b) = (c, d)`, then `b = d` (second coord equality)
 theorem opair_snd_eq {a b c d : Set} (h : opair a b = opair c d) : b = d := by
   have hac : a = c := opair_fst_eq h
   rw [← hac] at h
@@ -128,6 +134,7 @@ theorem opair_snd_eq {a b c d : Set} (h : opair a b = opair c d) : b = d := by
     | inr hbd =>
       exact hbd
 
+-- characteristic ordered pair property (injectivity): `(a, b) = (c, d)` iff `a = c` and `b = d`.
 @[simp]
 theorem opair_inj (a b c d : Set) : opair a b = opair c d ↔ a = c ∧ b = d := by
   apply Iff.intro
@@ -144,9 +151,11 @@ theorem opair_inj (a b c d : Set) : opair a b = opair c d ↔ a = c ∧ b = d :=
 
 def product (A B : Set) : Set :=
   sep (𝒫 (𝒫 (A ∪ B))) (fun p => ∃ a ∈ A, ∃ b ∈ B, p = opair a b)
+  -- carved out from `𝒫 (𝒫 (A ∪ B))` using Separation.
 
 infixr:70 " ×ˢ " => product
 
+-- membership rule for cartesian products: `p ∈ A ×ˢ B` iff `p = (a, b)` for some `a ∈ A` and `b ∈ B`.
 @[simp]
 theorem mem_product_iff (A B p : Set) : p ∈ A ×ˢ B ↔ ∃ a ∈ A, ∃ b ∈ B, p = opair a b := by
   change p ∈ sep (𝒫 (𝒫 (A ∪ B))) _ ↔ _
@@ -188,6 +197,7 @@ theorem mem_product_iff (A B p : Set) : p ∈ A ×ˢ B ↔ ∃ a ∈ A, ∃ b �
               exact Or.inr hbB
   exact h
 
+-- if `a ∈ A` and `b ∈ B`, then `(a, b) ∈ A ×ˢ B`, proved above but useful
 theorem opair_mem_product {A B a b : Set} (ha : a ∈ A) (hb : b ∈ B) : opair a b ∈ A ×ˢ B := by
   rw [mem_product_iff]
   apply Exists.intro a
