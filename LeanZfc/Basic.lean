@@ -12,14 +12,17 @@ noncomputable section
 ## Subset Properties
 -/
 
+-- reflexivity of `⊆`
 theorem subset_refl (A : Set) : A ⊆ A := by
   intro x hx
   exact hx
 
+-- transitivity of `⊆`
 theorem subset_trans {A B C : Set} (hAB : A ⊆ B) (hBC : B ⊆ C) : A ⊆ C := by
   intro x hx
   exact hBC x (hAB x hx)
 
+-- antisymmetry of `⊆`
 theorem subset_antisymm {A B : Set} (hAB : A ⊆ B) (hBA : B ⊆ A) : A = B := by
   apply extensionality
   intro x
@@ -27,20 +30,22 @@ theorem subset_antisymm {A B : Set} (hAB : A ⊆ B) (hBA : B ⊆ A) : A = B := b
   exact hAB x
   exact hBA x
 
+-- empty set is a subset of every set
 theorem empty_subset (A : Set) : ∅ ⊆ A := by
   intro x hx
-  simp at hx
+  exact False.elim (no_mem_empty x hx)
 
 /-
 ## Binary Union (A ∪ B)
 -/
 
 def union (A B : Set) : Set :=
-  ⋃ (pair A B)
+  ⋃ (pair A B) -- construct with pairing and union axiom
 
 instance : Union Set where
   union := union
 
+-- membership rule for binary union: `x ∈ A ∪ B` iff `x ∈ A` or `x ∈ B`
 @[simp]
 theorem mem_union_iff (A B x : Set) : x ∈ A ∪ B ↔ x ∈ A ∨ x ∈ B := by
   apply Iff.intro
@@ -76,19 +81,31 @@ theorem mem_union_iff (A B x : Set) : x ∈ A ∪ B ↔ x ∈ A ∨ x ∈ B := b
     exact Or.inr rfl
     exact hxB
 
+-- commutativity of Union
 theorem union_comm (A B : Set) : A ∪ B = B ∪ A := by
   apply extensionality
   intro x
-  simp [Or.comm]
+  rw [mem_union_iff, mem_union_iff]
+  apply Iff.intro
+  intro h
+  cases h with
+  | inl hxA => exact Or.inr hxA
+  | inr hxB => exact Or.inl hxB
+  intro h
+  cases h with
+  | inl hxB => exact Or.inr hxB
+  | inr hxA => exact Or.inl hxA
 
+-- `A` is a subset of `A ∪ B`.
 theorem subset_union_left (A B : Set) : A ⊆ A ∪ B := by
   intro x hx
-  simp
+  rw [mem_union_iff]
   exact Or.inl hx
 
+-- `B` is a subset of `A ∪ B`.
 theorem subset_union_right (A B : Set) : B ⊆ A ∪ B := by
   intro x hx
-  simp
+  rw [mem_union_iff]
   exact Or.inr hx
 
 /-
@@ -96,55 +113,66 @@ theorem subset_union_right (A B : Set) : B ⊆ A ∪ B := by
 -/
 
 def inter (A B : Set) : Set :=
-  sep A (fun x => x ∈ B)
+  sep A (fun x => x ∈ B) -- construct using separation
 
 instance : Inter Set where
   inter := inter
 
+-- membership rule for binary intersection: `x ∈ A ∩ B` iff `x ∈ A` and `x ∈ B`
 @[simp]
 theorem mem_inter_iff (A B x : Set) : x ∈ A ∩ B ↔ x ∈ A ∧ x ∈ B :=
   mem_sep_iff A (fun z => z ∈ B) x
 
+-- commutativity of intersection
 theorem inter_comm (A B : Set) : A ∩ B = B ∩ A := by
   apply extensionality
   intro x
-  simp [And.comm]
+  rw [mem_inter_iff, mem_inter_iff]
+  apply Iff.intro
+  intro h
+  cases h with
+  | intro hxA hxB => exact And.intro hxB hxA
+  intro h
+  cases h with
+  | intro hxB hxA => exact And.intro hxA hxB
 
+-- `A ∩ B` is a subset of `A`
 theorem inter_subset_left (A B : Set) : A ∩ B ⊆ A := by
   intro x hx
   rw [mem_inter_iff] at hx
   cases hx with
-  | intro hxA _ =>
-    exact hxA
+  | intro hxA _ => exact hxA
 
+-- `A ∩ B` is a subset of `B`
 theorem inter_subset_right (A B : Set) : A ∩ B ⊆ B := by
   intro x hx
   rw [mem_inter_iff] at hx
   cases hx with
-  | intro _ hxB =>
-    exact hxB
+  | intro _ hxB => exact hxB
 
 /-
 ## Set Difference (A \ B)
 -/
 
 def sdiff (A B : Set) : Set :=
-  sep A (fun x => x ∉ B)
+  sep A (fun x => x ∉ B) -- construct using separation
 
 instance : SDiff Set where
   sdiff := sdiff
 
+-- membership rule for set difference: `x ∈ A \ B` iff `x ∈ A` and `x ∉ B`
 @[simp]
 theorem mem_sdiff_iff (A B x : Set) : x ∈ A \ B ↔ x ∈ A ∧ x ∉ B :=
   mem_sep_iff A (fun z => z ∉ B) x
 
+-- `A \ B` is a subset of `A`
 theorem sdiff_subset (A B : Set) : A \ B ⊆ A := by
   intro x hx
   rw [mem_sdiff_iff] at hx
   cases hx with
-  | intro hxA _ =>
-    exact hxA
+  | intro hxA _ => exact hxA
 
+-- `A \ B` and `B` are disjoint
 theorem sdiff_inter_empty (A B : Set) : (A \ B) ∩ B = ∅ := by
   apply extensionality
   intro x
@@ -157,8 +185,9 @@ theorem sdiff_inter_empty (A B : Set) : (A \ B) ∩ B = ∅ := by
     | intro _ hnotB =>
       exact False.elim (hnotB hxB)
   intro hx
-  simp at hx
+  exact False.elim (no_mem_empty x hx)
 
+-- if `B ⊆ A`, then `B` and `A \ B` partition `A`
 theorem union_sdiff_of_subset {A B : Set} (h : B ⊆ A) : B ∪ (A \ B) = A := by
   apply extensionality
   intro x
@@ -171,15 +200,16 @@ theorem union_sdiff_of_subset {A B : Set} (h : B ⊆ A) : B ∪ (A \ B) = A := b
   | inr hxDiff =>
     rw [mem_sdiff_iff] at hxDiff
     cases hxDiff with
-    | intro hxA _ =>
-      exact hxA
+    | intro hxA _ => exact hxA
   intro hxA
   rw [mem_union_iff]
-  by_cases hxB : x ∈ B
-  exact Or.inl hxB
-  apply Or.inr
-  rw [mem_sdiff_iff]
-  exact And.intro hxA hxB
+  cases Classical.em (x ∈ B) with
+  | inl hxB =>
+    exact Or.inl hxB
+  | inr hxnotB =>
+    apply Or.inr
+    rw [mem_sdiff_iff]
+    exact And.intro hxA hxnotB
 
 end
 
