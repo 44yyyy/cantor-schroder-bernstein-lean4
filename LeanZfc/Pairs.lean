@@ -49,7 +49,7 @@ theorem mem_opair_iff (a b x : Set) : x ∈ opair a b ↔ x = singleton a ∨ x 
   change x ∈ pair (singleton a) (pair a b) ↔ _
   rw [mem_pair_iff]
 
--- unordered pair `{a, b}` equals a singleton `{c}` iff both `a = c` and `b = c`.
+-- unordered pair `{a, b}` equals a singleton `{c}` iff both `a = c` and `b = c`
 theorem pair_eq_singleton_iff {a b c : Set} : pair a b = singleton c ↔ a = c ∧ b = c := by
   apply Iff.intro
   intro h
@@ -134,7 +134,7 @@ theorem opair_snd_eq {a b c d : Set} (h : opair a b = opair c d) : b = d := by
     | inr hbd =>
       exact hbd
 
--- characteristic ordered pair property (injectivity): `(a, b) = (c, d)` iff `a = c` and `b = d`.
+-- characteristic ordered pair property (injectivity): `(a, b) = (c, d)` iff `a = c` and `b = d`
 @[simp]
 theorem opair_inj (a b c d : Set) : opair a b = opair c d ↔ a = c ∧ b = d := by
   apply Iff.intro
@@ -155,7 +155,7 @@ def product (A B : Set) : Set :=
 
 infixr:70 " ×ˢ " => product
 
--- membership rule for cartesian products: `p ∈ A ×ˢ B` iff `p = (a, b)` for some `a ∈ A` and `b ∈ B`.
+-- membership rule for cartesian products: `p ∈ A ×ˢ B` iff `p = (a, b)` for some `a ∈ A` and `b ∈ B`
 @[simp]
 theorem mem_product_iff (A B p : Set) : p ∈ A ×ˢ B ↔ ∃ a ∈ A, ∃ b ∈ B, p = opair a b := by
   change p ∈ sep (𝒫 (𝒫 (A ∪ B))) _ ↔ _
