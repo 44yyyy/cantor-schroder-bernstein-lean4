@@ -4,7 +4,7 @@ Final project for CSCI 1715: Formal Proof and Verification @ Brown University
 
 GitHub Repository: https://github.com/44yyyy/cantor-schroder-bernstein-lean4
 
-This project formalizes foundational ZFC set theory from scratch in pure Lean 4 (no external dependencies, no `Mathlib`), building up from the primitive axioms to formal proofs of Cantor's Theorem and the Cantor–Schröder–Bernstein Theorem.
+This project formalizes foundational ZFC set theory from scratch in pure Lean 4 (no external dependencies, no `Mathlib`), building up from the primitive axioms to formal proofs of Cantor's Theorem and the Cantor-Schröder-Bernstein Theorem.
 
 ---
 
@@ -48,13 +48,13 @@ Starting from the roots. `Mathlib` already provides set theory and cardinality b
 `Set` is declared as an abstract type with a primitive membership relation `mem : Set → Set → Prop` satisfying the ZFC axioms. The axioms (Empty Set, Pairing, Union, Power Set, Separation) are turned into set operations using `Classical.choose` and `Classical.choose_spec`.
 
 ### 3. Functions as Sets of Kuratowski Ordered Pairs
-Instead of using Lean's built-in functions (`Set → Set`), every function `f : A → B` is built as a set of ordered pairs $(a, b) = \{\{a\}, \{a, b\}\}$ inside $A \times B$. This makes functions actual sets in our ZFC universe, so statements quantify over them. To make them easier to work with, `makefunc` converts a Lean rule into a ZFC function, and `app` evaluates it at a given input.
+Instead of using Lean's built-in functions (`Set → Set`), every function `f : A → B` is built as a set of ordered pairs $`(a, b) = \{\{a\}, \{a, b\}\}`$ inside $`A \times B`$. This makes functions actual sets in our ZFC universe, so statements quantify over them. To make them easier to work with, `makefunc` converts a Lean rule into a ZFC function, and `app` evaluates it at a given input.
 
 ### 4. Comparing Sizes Without Cardinal Numbers
 I chose to perform set size comparisons directly through injections, surjections, and bijections rather than defining cardinal numbers. Mostly because I didn't want to deal with Von Neumann ordinals.
 
 ### 5. Inductive Closure for Cantor–Schröder–Bernstein
-To avoid formalizing the natural numbers ($\omega$) and recursion in ZFC, I defined the chain set `csbSet` as the intersection of all subsets of $A$ that contain $A \setminus g[B]$ and are closed under $g \circ f$. This gives us the piecewise bijection `csbFunc` using only the separation and power set axioms without needing $\mathbb{N}$ or the Axiom of Choice
+To avoid formalizing the natural numbers ($\omega$) and recursion in ZFC, I defined the chain set `csbSet` as the intersection of all subsets of $A$ that contain $A \setminus g[B]$ and are closed under $g \circ f$. This gives us the piecewise bijection `csbFunc` using only the separation and power set axioms.
 
 ### 6. Basic, Explicit Tactics
 I focused on keeping the tactics in my proofs as elementary as possible to preserve the transparency and readability of logical steps.
